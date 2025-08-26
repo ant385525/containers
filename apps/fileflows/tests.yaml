@@ -30,6 +30,8 @@ command:
     exit-status: 0
   "/app/common/ffmpeg-static/ffprobe -version":
     exit-status: 0
+  "dovi_tool --version":
+    exit-status: 0
 file:
   /app/Data/Data/FileFlows.sqlite:
     exists: true
