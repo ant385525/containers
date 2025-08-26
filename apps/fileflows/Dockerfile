@@ -57,6 +57,27 @@ RUN \
         tar \
         xz
 
+FROM docker.io/library/alpine:3.22.1 AS dovi_tool-download
+ARG TARGETARCH
+ARG DOVI_TOOL_VERSION
+
+USER root
+
+RUN \
+    if [ "$TARGETARCH" = "amd64" ]; then \
+        DOVI_ARCH="x86_64"; \
+    elif [ "$TARGETARCH" = "arm64" ]; then \
+        DOVI_ARCH="aarch64"; \
+    fi \
+    && apk add --no-cache \
+        ca-certificates \
+    && wget -qO- "https://github.com/quietvoid/dovi_tool/releases/download/${DOVI_TOOL_VERSION}/dovi_tool-${DOVI_TOOL_VERSION}-${DOVI_ARCH}-unknown-linux-musl.tar.gz" \
+        | tar -xz -C /bin \
+    && chmod +x /bin/dovi_tool \
+    # Clean up image
+    && apk del \
+        ca-certificates
+
 FROM docker.io/library/ubuntu:24.04 AS runtime
 ARG TARGETARCH
 ARG VENDOR
@@ -81,6 +102,7 @@ WORKDIR /app
 
 COPY --from=fileflows-download /app /app
 COPY --from=btbn-download /app/common/ffmpeg-static /app/common/ffmpeg-static
+COPY --from=dovi_tool-download /bin/dovi_tool /bin/dovi_tool
 
 # hadolint ignore=DL3008,DL3015,SC2039,SC2086
 RUN \
@@ -96,6 +118,8 @@ RUN \
         libfontconfig1 \
         libfreetype6 \
         pciutils \
+        # Needed for dovi fix script
+        mkvtoolnix \
     # Install ffmpeg
     && VERSION_CODENAME=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) \
     && curl -fsSL https://repo.jellyfin.org/jellyfin_team.gpg.key \
