@@ -11,7 +11,7 @@ variable "FFMPEG_VERSION" {
 }
 
 variable "DOVI_TOOL_VERSION" {
-  // renovate: datasource=deb depName=jellyfin-ffmpeg7 versioning=deb
+  // renovate: datasource=github-releases depName=quietvoid/dovi_tool
   default = "2.3.1"
 }
 
