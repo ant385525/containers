@@ -21,9 +21,20 @@ jobs:
     outputs:
       app-exists: ${{ steps.app-exists.outputs.exists }}
       platforms: ${{ steps.app-options.outputs.platforms }}
+      has-tests: ${{ steps.has-tests.outputs.has }}
     steps:
       - name: Checkout
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Check for goss tests
+        id: has-tests
+        shell: bash
+        run: |
+          if [[ -f "apps/${{ inputs.app }}/goss.yaml" ]]; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Check For Exising Application
         uses: ./.github/actions/app-exists
@@ -131,7 +142,7 @@ jobs:
           targets: image
           workdir: ./apps/${{ inputs.app }}
 
-      - if: ${{ ! inputs.release }}
+      - if: ${{ !inputs.release && needs.prepare.outputs.has-tests == 'true' }}
         name: Run Application Tests
         uses: ./.github/actions/app-tests
         with:
