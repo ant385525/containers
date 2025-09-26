@@ -42,4 +42,4 @@ RUN mkdir -p /tmp/build \
 FROM scratch
 
 COPY --from=builder /out/lib/ /lib/
-COPY --from=builder /out/share/extension/ /extension/
+COPY --from=builder /out/share/extension/ /extension/share/
