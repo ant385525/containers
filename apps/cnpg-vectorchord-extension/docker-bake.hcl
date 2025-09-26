@@ -1,8 +1,8 @@
 target "docker-metadata-action" {}
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=VectorChord
-  default = "0.5.2"
+  // renovate: datasource=github-releases depName=tensorchord/VectorChord
+  default = "0.5.3"
 }
 
 variable "PG_VERSION" {

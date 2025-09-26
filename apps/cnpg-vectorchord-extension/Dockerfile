@@ -1,44 +1,22 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/rust:1.90-bullseye AS builder
+FROM docker.io/library/debian:bullseye-slim AS extract
 
 ARG VERSION
+ARG TARGETARCH
 ARG PG_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates curl gnupg lsb-release make pkg-config software-properties-common \
-        postgresql-common \
-    # Add postgres apt repo to install postgres-server-dev
-    && /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y \
-    && apt-get update && apt-get install -y --no-install-recommends \
-        postgresql-server-dev-${PG_VERSION} \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install clang-16
-RUN curl -fsSL https://apt.llvm.org/llvm.sh | bash -s -- 16 \
-  && apt-get update && apt-get install -y --no-install-recommends \
-      libclang-16-dev gcc \
-  && rm -rf /var/lib/apt/lists/*
-
-# Build and extract only the extension
-ENV CC=/usr/bin/clang-16 \
-    CXX=/usr/bin/clang++-16 \
-    PG_CONFIG=/usr/lib/postgresql/${PG_VERSION}/bin/pg_config \
-    PGRX_PG_CONFIG_PATH=/usr/lib/postgresql/${PG_VERSION}/bin/pg_config
-RUN mkdir -p /tmp/build \
-    && curl -fsSL "https://github.com/tensorchord/VectorChord/archive/refs/tags/${VERSION}.tar.gz" \
-        | tar -xz -C /tmp/build --strip-components=1 \
-    && cd /tmp/build \
-    && make PG_CONFIG=${PG_CONFIG} CC=${CC} build \
-    && make PG_CONFIG=${PG_CONFIG} CC=${CC} install \
-    && mkdir -p /out/lib /out/share/extension \
-    && cp -a /usr/lib/postgresql/${PG_VERSION}/lib/*vchord*.so /out/lib/ \
-    && cp -a /usr/share/postgresql/${PG_VERSION}/extension/*vchord* /out/share/extension \
-    # cleanup
-    && cd / && rm -rf /tmp/*
-
+        ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fL "https://github.com/tensorchord/VectorChord/releases/download/${VERSION}/postgresql-${PG_VERSION}-vchord_${VERSION}-1_${TARGETARCH}.deb" \
+        -o /tmp/vchord.deb \
+    && mkdir -p /tmp/vchord /out/lib /out/share/extension \
+    && dpkg-deb -x /tmp/vchord.deb /tmp/vchord \
+    && cp -av "/tmp/vchord/usr/lib/postgresql/${PG_VERSION}/lib/"*vchord*.so /out/lib/ \
+    && cp -av "/tmp/vchord/usr/share/postgresql/${PG_VERSION}/extension/"*vchord* /out/share/extension/ \
+    && rm -rf /tmp/*
 
 FROM scratch
-
-COPY --from=builder /out/ /
+COPY --from=extract /out/ /
