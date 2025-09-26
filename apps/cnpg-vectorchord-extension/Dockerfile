@@ -34,12 +34,11 @@ RUN mkdir -p /tmp/build \
     && make PG_CONFIG=${PG_CONFIG} CC=${CC} install \
     && mkdir -p /out/lib /out/share/extension \
     && cp -a /usr/lib/postgresql/${PG_VERSION}/lib/*vchord*.so /out/lib/ \
-    && cp -a /usr/share/postgresql/${PG_VERSION}/extension/*vchord* /out/share/extension/ \
+    && cp -a /usr/share/postgresql/${PG_VERSION}/extension/*vchord* /out/share/extension \
     # cleanup
     && cd / && rm -rf /tmp/*
 
 
 FROM scratch
 
-COPY --from=builder /out/lib/ /lib/
-COPY --from=builder /out/share/extension/ /extension/share/
+COPY --from=builder /out/ /
