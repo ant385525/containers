@@ -41,5 +41,5 @@ RUN mkdir -p /tmp/build \
 
 FROM scratch
 
-COPY --from=builder /out/lib/ /extensions/vchord/lib/
-COPY --from=builder /out/share/extension/ /extensions/vchord/share/extension/
+COPY --from=builder /out/lib/ /lib/
+COPY --from=builder /out/share/extension/ /extension/
