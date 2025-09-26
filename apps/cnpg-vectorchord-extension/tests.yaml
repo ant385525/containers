@@ -1,0 +1,7 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/goss-org/goss/master/docs/schema.yaml
+directory:
+  /extensions/vchord/lib/:
+    exists: true
+  /extensions/vchord/share/extension/:
+    exists: true
