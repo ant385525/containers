@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/debian:bullseye-slim AS extract
+FROM docker.io/library/debian:trixie-slim AS extract
 
 ARG VERSION
 ARG TARGETARCH
