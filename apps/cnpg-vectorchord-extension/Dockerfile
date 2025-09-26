@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/rust:1.90-bullseye AS builder
+FROM docker.io/library/rust:1.89-bullseye AS builder
 
 ARG VERSION
 ARG PG_VERSION
