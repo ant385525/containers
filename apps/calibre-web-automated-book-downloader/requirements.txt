@@ -1,7 +1,0 @@
-flask
-requests[socks]
-beautifulsoup4
-tqdm
-gunicorn
-dnspython
-psutil
