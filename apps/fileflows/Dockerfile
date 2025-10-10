@@ -26,58 +26,6 @@ RUN \
         curl \
         unzip
 
-FROM docker.io/library/alpine:3.22.1 AS btbn-download
-ARG TARGETARCH
-
-USER root
-WORKDIR /app/common/ffmpeg-static
-
-RUN \
-    if [ "$TARGETARCH" = "amd64" ]; then \
-        BTBN_ARCH="linux64"; \
-    elif [ "$TARGETARCH" = "arm64" ]; then \
-        BTBN_ARCH="linuxarm64"; \
-    fi \
-    && apk add --no-cache \
-        ca-certificates \
-        curl \
-        tar \
-        xz \
-    && curl -fsSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-${BTBN_ARCH}-gpl.tar.xz" \
-        | tar -xJ --strip-components=1 -C /tmp \
-            --wildcards '*/bin/ffmpeg' '*/bin/ffprobe' \
-    && mv /tmp/bin/ffmpeg /app/common/ffmpeg-static/ffmpeg \
-    && mv /tmp/bin/ffprobe /app/common/ffmpeg-static/ffprobe \
-    && chmod +x /app/common/ffmpeg-static/ffmpeg /app/common/ffmpeg-static/ffprobe \
-    # Clean up image
-    && rm -rf /tmp/* \
-    && apk del \
-        ca-certificates \
-        curl \
-        tar \
-        xz
-
-FROM docker.io/library/alpine:3.22.1 AS dovi_tool-download
-ARG TARGETARCH
-ARG DOVI_TOOL_VERSION
-
-USER root
-
-RUN \
-    if [ "$TARGETARCH" = "amd64" ]; then \
-        DOVI_ARCH="x86_64"; \
-    elif [ "$TARGETARCH" = "arm64" ]; then \
-        DOVI_ARCH="aarch64"; \
-    fi \
-    && apk add --no-cache \
-        ca-certificates \
-    && wget -qO- "https://github.com/quietvoid/dovi_tool/releases/download/${DOVI_TOOL_VERSION}/dovi_tool-${DOVI_TOOL_VERSION}-${DOVI_ARCH}-unknown-linux-musl.tar.gz" \
-        | tar -xz -C /bin \
-    && chmod +x /bin/dovi_tool \
-    # Clean up image
-    && apk del \
-        ca-certificates
-
 FROM docker.io/library/ubuntu:24.04 AS runtime
 ARG TARGETARCH
 ARG VENDOR
@@ -101,16 +49,14 @@ USER root
 WORKDIR /app
 
 COPY --from=fileflows-download /app /app
-COPY --from=btbn-download /app/common/ffmpeg-static /app/common/ffmpeg-static
-COPY --from=dovi_tool-download /bin/dovi_tool /bin/dovi_tool
 
 # hadolint ignore=DL3008,DL3015,SC2039,SC2086
 RUN \
     apt-get update && apt-get install -y --no-install-recommends --no-install-suggests \
         # Can uninstall before build
-        apt-transport-https \
         curl \
         gnupg \
+        jq \
         # Needed for FF to run
         aspnetcore-runtime-8.0 \
         ca-certificates \
@@ -118,26 +64,27 @@ RUN \
         libfontconfig1 \
         libfreetype6 \
         pciutils \
-        # Needed for dovi fix script
-        mkvtoolnix \
     # Install ffmpeg
     && VERSION_CODENAME=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) \
-    && curl -fsSL https://repo.jellyfin.org/jellyfin_team.gpg.key \
-        | gpg --dearmor -o /etc/apt/trusted.gpg.d/jellyfin_team.gpg \
-    && echo "deb [arch=${TARGETARCH}] https://repo.jellyfin.org/ubuntu ${VERSION_CODENAME} main" \
-        > /etc/apt/sources.list.d/jellyfin.list \
-    && apt-get update \
+    # Find correct url to download
+    && re="${VERSION_CODENAME}.*${TARGETARCH}.*\\.deb$" \
+    && url="$(curl -sSL https://api.github.com/repos/lawrencecurtis/ffmpeg-fileflows-edition/releases/tags/${FFMPEG_VERSION} \
+        | jq -r --arg re "$re" '.assets[] | select(.name | test($re; "i")) | .browser_download_url' \
+        | head -n1)" \
+    && echo "\nComputed URL: $url\n" \
+    && curl -L -o /tmp/fileflows-ffmpeg.deb "$url" \
     && apt-get install -y --no-install-recommends --no-install-suggests \
-        jellyfin-ffmpeg7=${FFMPEG_VERSION} \
+        /tmp/fileflows-ffmpeg.deb \
     # ffmpeg link
-    && ln -s /usr/lib/jellyfin-ffmpeg/ffmpeg /usr/local/bin/ffmpeg \
-    && ln -s /usr/lib/jellyfin-ffmpeg/ffmpeg /usr/local/bin/ffmpeg7 \
-    && ln -s /usr/lib/jellyfin-ffmpeg/ffprobe /usr/local/bin/ffprobe \
+    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffmpeg /usr/local/bin/ffmpeg \
+    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffmpeg /usr/local/bin/ffmpeg7 \
+    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffprobe /usr/local/bin/ffprobe \
+    && ln -s /usr/lib/ffmpeg-fileflows-edition/dovi_tool /usr/local/bin/dovi_tool \
     # Clean up unnecessary packages
     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
-        apt-transport-https \
         curl \
         gnupg \
+        jq \
     && apt-get autoremove -y \
     && apt-get clean \
     # Clean up image

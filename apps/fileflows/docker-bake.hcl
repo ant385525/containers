@@ -6,8 +6,8 @@ variable "VERSION" {
 }
 
 variable "FFMPEG_VERSION" {
-  // renovate: datasource=deb depName=jellyfin-ffmpeg7 versioning=deb
-  default = "7.1.2-2-noble"
+  // renovate: datasource=github-releases depName=lawrencecurtis/ffmpeg-fileflows-edition versioning=loose
+  default = "V7.1.2-2"
 }
 
 variable "DOVI_TOOL_VERSION" {
@@ -28,7 +28,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     FFMPEG_VERSION = "${FFMPEG_VERSION}"
-    DOVI_TOOL_VERSION = "${DOVI_TOOL_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
