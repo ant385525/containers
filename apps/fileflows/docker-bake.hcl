@@ -7,7 +7,7 @@ variable "VERSION" {
 
 variable "FFMPEG_VERSION" {
   // renovate: datasource=github-releases depName=lawrencecurtis/ffmpeg-fileflows-edition versioning=loose
-  default = "v7.1.2-alpha1"
+  default = "7.1.2-nvcc-alpha1"
 }
 
 variable "DOVI_TOOL_VERSION" {
