@@ -2,7 +2,7 @@ target "docker-metadata-action" {}
 
 variable "VERSION" {
   // renovate: datasource=custom.fileflows depName=fileflows versioning=loose
-  default = "25.10.3.5992"
+  default = "25.10.9.6001"
 }
 
 variable "FFMPEG_VERSION" {
