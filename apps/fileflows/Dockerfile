@@ -2,6 +2,7 @@
 
 FROM docker.io/library/alpine:3.22.2 AS fileflows-download
 ARG VERSION
+ARG PLAIN_VERSION="${VERSION#v}"
 
 USER root
 WORKDIR /app
@@ -65,13 +66,9 @@ RUN \
         pciutils \
     # Install ffmpeg
     && VERSION_CODENAME=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) \
-    # Find correct url to download
-    && re="${VERSION_CODENAME}.*${TARGETARCH}.*\\.deb$" \
-    && url="$(curl -sSL https://api.github.com/repos/lawrencecurtis/ffmpeg-fileflows-edition/releases/tags/${FFMPEG_VERSION} \
-        | jq -r --arg re "$re" '.assets[] | select(.name | test($re; "i")) | .browser_download_url' \
-        | head -n1)" \
-    && echo "\nComputed URL: $url\n" \
-    && curl -L -o /tmp/fileflows-ffmpeg.deb "$url" \
+    # get version without the v prefix for the url
+    && PLAIN_VERSION="${VERSION#v}" \
+    && curl -L -o /tmp/fileflows-ffmpeg.deb "https://github.com/lawrencecurtis/ffmpeg-fileflows-edition/releases/download/${VERSION}/ffmpeg-fileflows-edition_${PLAIN_VERSION}-${VERSION_CODENAME}_${TARGETARCH}.deb" \
     && apt-get install -y --no-install-recommends --no-install-suggests \
         /tmp/fileflows-ffmpeg.deb \
     # Clean up unnecessary packages
