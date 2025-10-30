@@ -1,18 +1,13 @@
 target "docker-metadata-action" {}
 
 variable "VERSION" {
-  // renovate: datasource=custom.fileflows depName=fileflows versioning=loose
-  default = "25.10.3.5992"
+  // renovate: datasource=custom.fileflows depName=fileflows
+  default = "25.10.9.6001"
 }
 
 variable "FFMPEG_VERSION" {
-  // renovate: datasource=github-releases depName=lawrencecurtis/ffmpeg-fileflows-edition versioning=loose
-  default = "v7.1.2-alpha1"
-}
-
-variable "DOVI_TOOL_VERSION" {
-  // renovate: datasource=github-releases depName=quietvoid/dovi_tool
-  default = "2.3.1"
+  // renovate: datasource=github-releases depName=lawrencecurtis/ffmpeg-fileflows-edition
+  default = "v2025.10.29"
 }
 
 variable "SOURCE" {
