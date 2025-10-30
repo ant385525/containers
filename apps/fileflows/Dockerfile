@@ -66,9 +66,7 @@ RUN \
         pciutils \
     # Install ffmpeg
     && VERSION_CODENAME=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) \
-    # get version without the v prefix for the url
-    && PLAIN_FFMPEG_VERSION="${FFMPEG_VERSION#v}" \
-    && curl -L -o /tmp/fileflows-ffmpeg.deb "https://github.com/lawrencecurtis/ffmpeg-fileflows-edition/releases/download/${FFMPEG_VERSION}/ffmpeg-fileflows-edition_${PLAIN_FFMPEG_VERSION}-${VERSION_CODENAME}_${TARGETARCH}.deb" \
+    && curl -L -o /tmp/fileflows-ffmpeg.deb "https://github.com/lawrencecurtis/ffmpeg-fileflows-edition/releases/download/${FFMPEG_VERSION}/ffmpeg-fileflows-edition_${FFMPEG_VERSION#v}-${VERSION_CODENAME}_${TARGETARCH}.deb" \
     && apt-get install -y --no-install-recommends --no-install-suggests \
         /tmp/fileflows-ffmpeg.deb \
     # Clean up unnecessary packages
