@@ -30,7 +30,7 @@ jobs:
         id: has-tests
         shell: bash
         run: |
-          if [[ -f "apps/${{ inputs.app }}/goss.yaml" ]]; then
+          if [[ -f "apps/${{ inputs.app }}/tests.yaml" ]]; then
             echo "has=true" >> "$GITHUB_OUTPUT"
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
