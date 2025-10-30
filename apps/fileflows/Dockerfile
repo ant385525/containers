@@ -56,7 +56,6 @@ RUN \
         # Can uninstall before build
         curl \
         gnupg \
-        jq \
         # Needed for FF to run
         aspnetcore-runtime-8.0 \
         ca-certificates \
@@ -75,16 +74,10 @@ RUN \
     && curl -L -o /tmp/fileflows-ffmpeg.deb "$url" \
     && apt-get install -y --no-install-recommends --no-install-suggests \
         /tmp/fileflows-ffmpeg.deb \
-    # ffmpeg link
-    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffmpeg /usr/local/bin/ffmpeg \
-    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffmpeg /usr/local/bin/ffmpeg7 \
-    && ln -s /usr/lib/ffmpeg-fileflows-edition/ffprobe /usr/local/bin/ffprobe \
-    && ln -s /usr/lib/ffmpeg-fileflows-edition/dovi_tool /usr/local/bin/dovi_tool \
     # Clean up unnecessary packages
     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
         curl \
         gnupg \
-        jq \
     && apt-get autoremove -y \
     && apt-get clean \
     # Clean up image
