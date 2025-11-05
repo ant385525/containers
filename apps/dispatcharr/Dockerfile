@@ -52,6 +52,7 @@ RUN \
         curl \
         gnupg \
         # Runtime
+        ca-certificates \
         catatonit \
         comskip \
         python3 \
