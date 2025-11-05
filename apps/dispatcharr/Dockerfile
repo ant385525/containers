@@ -79,16 +79,7 @@ RUN \
     && chown -R root:root /app \
     && chmod -R 0775 /app \
     && sed -i "s|^__timestamp__ = .*|__timestamp__ = '${DISPATCHARR_TIMESTAMP}'|" /app/version.py \
-    && mkdir -p \
-        /data/db \
-        /data/recordings \
-        /data/uploads/m3us \
-        /data/uploads/epgs \
-        /data/m3us \
-        /data/epgs \
-        /data/plugins \
-        /data/logos \
-        /data/db \
+    && mkdir /data \
     && chown -R nobody:nogroup /data \
     && chmod -R 755 /data \
     && chmod +x /app/entrypoint.sh
