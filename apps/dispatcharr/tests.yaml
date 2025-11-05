@@ -17,6 +17,8 @@ command:
   "ffmpeg -version":
     exit-status: 0
 file:
+  /app/static:
+    exists: true
   /data/dispatcharr.db:
     exists: true
     owner: nobody
