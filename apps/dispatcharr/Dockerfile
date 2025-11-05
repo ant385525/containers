@@ -16,6 +16,7 @@ ENV DEBIAN_FRONTEND="noninteractive" \
     PYTHONUNBUFFERED=1 \
     UV_NO_CACHE=true \
     UV_SYSTEM_PYTHON=true \
+    UV_BREAK_SYSTEM_PACKAGES=true \
     NVIDIA_DRIVER_CAPABILITIES="compute,video,utility" \
     NVIDIA_VISIBLE_DEVICES="all"
 
@@ -50,6 +51,7 @@ RUN \
         # Runtime
         catatonit \
         comskip \
+        python3 \
         python3-pip \
         tzdata \
     # Jellyfin-ffmpeg for ffmpeg, hw drivers
@@ -65,9 +67,9 @@ RUN \
     # replace uwsgi/nginx stack with starlette wrapper.py
     && sed -i '/^uwsgi/d' /app/requirements.txt \
     && echo starlette >> /app/requirements.txt \
-    && python3 -m pip install uv \
-    && python3 -m uv pip install --index-strategy unsafe-best-match --requirement /app/requirements.txt \
-    && python3 -m pip uninstall --yes uv \
+    && pip install uv \
+    && uv pip install --index-strategy unsafe-best-match --requirement /app/requirements.txt \
+    && pip uninstall --yes uv \
     && apt-get purge -y --auto-remove \
         curl \
         gnupg \
