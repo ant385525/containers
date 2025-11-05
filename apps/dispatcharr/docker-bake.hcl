@@ -17,6 +17,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    DISPATCHARR_TIMESTAMP = "${shell(\"date -u +%Y%m%d%H%M%S\")}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
