@@ -69,7 +69,8 @@ RUN \
     && ln -sf /usr/lib/jellyfin-ffmpeg/ffmpeg /usr/local/bin/ffmpeg \
     && ln -sf /usr/lib/jellyfin-ffmpeg/ffprobe /usr/local/bin/ffprobe \
     # replace uwsgi/nginx stack with starlette wrapper.py
-    && sed -i '/^uwsgi/d; /^daphne/d' /app/requirements.txt /app/dispatcharr/settings.py \
+    && sed -i '/^uwsgi/d; /^daphne/d' /app/requirements.txt \
+    && sed -i -E "/^[[:space:]]*['\"]daphne['\"],[[:space:]]*$/d" \
     && echo starlette >> /app/requirements.txt \
     && echo gunicorn >> /app/requirements.txt \
     && echo uvicorn >> /app/requirements.txt \
