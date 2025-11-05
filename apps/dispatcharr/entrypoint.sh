@@ -1,4 +1,15 @@
 #!/usr/bin/env sh
+# init directories we should have access to
+mkdir -p \
+    /data/db \
+    /data/recordings \
+    /data/uploads/m3us \
+    /data/uploads/epgs \
+    /data/m3us \
+    /data/epgs \
+    /data/plugins \
+    /data/logos \
+
 echo "RUNNING DJANGO MIGRATIONS..."
 python3 manage.py migrate --noinput
 echo "DJANGO MIGRATIONS COMPLETE\n"
