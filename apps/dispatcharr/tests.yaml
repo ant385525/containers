@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/goss-org/goss/master/docs/schema.yaml
+port:
+  tcp:9191:
+    listening: true
+http:
+  http://localhost:9191:
+    status: 200
+link:
+  /usr/local/bin/ffmpeg:
+    exists: true
+  /usr/local/bin/ffprobe:
+    exists: true
+command:
+  "ffprobe -version":
+    exit-status: 0
+  "ffmpeg -version":
+    exit-status: 0
+file:
+  /data/dispatcharr.db:
+    exists: true
+    owner: nobody
+    group: nogroup
+    mode: "0644"
