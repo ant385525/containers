@@ -21,6 +21,7 @@ ENV DEBIAN_FRONTEND="noninteractive" \
     NVIDIA_DRIVER_CAPABILITIES="compute,video,utility" \
     NVIDIA_VISIBLE_DEVICES="all"
 
+# DB_ENGINE is postgres UNLESS set explicitly to 'sqlite'
 ENV DB_ENGINE='sqlite' \
     DISPATCHARR_PORT=9191 \
     DISPATCHARR_VERSION=${VERSION} \
@@ -34,8 +35,9 @@ COPY . /app
 
 RUN \
     # Clean up app
-    mkdir -p /etc/comskip \
-    && mv /tmp/app/docker/comskip.ini /etc/comskip/ \
+    # comskip.ini hardcoded to /app/docker/comskip.ini in some places
+    mkdir -p /app/docker \
+    && mv /tmp/app/docker/comskip.ini /app/docker/ \
     && rm -rf \
         /tmp/app/.gitattributes \
         /tmp/app/.github \
@@ -86,6 +88,4 @@ RUN \
     && chmod +x /app/entrypoint.sh
 
 USER nobody:nogroup
-VOLUME ["/data"]
-
 ENTRYPOINT ["/usr/bin/catatonit", "--", "/app/entrypoint.sh"]

@@ -17,6 +17,8 @@ command:
   "ffmpeg -version":
     exit-status: 0
 file:
+  /app/docker/comskip.ini:
+    exists: true
   /app/static:
     exists: true
   /data/dispatcharr.db:
