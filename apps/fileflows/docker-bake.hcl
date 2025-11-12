@@ -7,7 +7,7 @@ variable "VERSION" {
 
 variable "FFMPEG_VERSION" {
   // renovate: datasource=github-releases depName=lawrencecurtis/ffmpeg-fileflows-edition
-  default = "v2025.10.29"
+  default = "v2025.11.11"
 }
 
 variable "SOURCE" {

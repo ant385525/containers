@@ -66,7 +66,10 @@ RUN \
         pciutils \
     # Install ffmpeg
     && VERSION_CODENAME=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2) \
-    && curl -L -o /tmp/fileflows-ffmpeg.deb "https://github.com/AutoCRF/ffmpeg/releases/download/${FFMPEG_VERSION}/autocrf-ffmpeg_${FFMPEG_VERSION#v}-${VERSION_CODENAME}_${TARGETARCH}.deb" \
+    && FFMPEG_URL="https://github.com/AutoCRF/ffmpeg/releases/download/${FFMPEG_VERSION}/autocrf-ffmpeg_${FFMPEG_VERSION#v}-${VERSION_CODENAME}_${TARGETARCH}.deb" \
+    && echo "Downloading ffmpeg from ${FFMPEG_URL}" \
+    && curl -fSL --retry 3 -o /tmp/fileflows-ffmpeg.deb "${FFMPEG_URL}" \
+    && dpkg-deb --info /tmp/fileflows-ffmpeg.deb >/dev/null \
     && apt-get install -y --no-install-recommends --no-install-suggests \
         /tmp/fileflows-ffmpeg.deb \
     # Clean up unnecessary packages
