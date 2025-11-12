@@ -62,19 +62,5 @@
       ],
       allowedVersions: '/3\\.12/',
     },
-    {
-      description: [
-        'Repository to lookup jellyfin-ffmpeg7',
-      ],
-      matchDatasources: [
-        'deb',
-      ],
-      matchPackageNames: [
-        'jellyfin-ffmpeg7',
-      ],
-      registryUrls: [
-        'https://repo.jellyfin.org/ubuntu?suite=noble&components=main&binaryArch=amd64',
-      ],
-    },
   ],
 }
