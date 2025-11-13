@@ -1,7 +1,7 @@
 target "docker-metadata-action" {}
 
 variable "VERSION" {
-  // renovate: datasource=custom.fileflows depName=fileflows
+  // renovate: datasource=custom.fileflows depName=fileflows versioning=loose
   default = "25.10.9.6001"
 }
 
