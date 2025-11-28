@@ -7,7 +7,7 @@ variable "VERSION" {
 
 variable "FFMPEG_VERSION" {
   // renovate: datasource=github-releases depName=AutoCRF/ffmpeg
-  default = "v2025.11.23"
+  default = "v2025.11.28"
 }
 
 variable "SOURCE" {
