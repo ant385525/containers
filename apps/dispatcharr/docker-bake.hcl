@@ -2,7 +2,7 @@ target "docker-metadata-action" {}
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/dispatcharr/dispatcharr
-  default = "0.13.0"
+  default = "0.14.0"
 }
 
 variable "SOURCE" {
