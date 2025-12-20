@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/goss-org/goss/master/docs/schema.yaml
+port:
+  tcp:5000:
+    listening: true
+command:
+  "ffprobe -version":
+    exit-status: 0
+  "ffmpeg -version":
+    exit-status: 0
+file:
+  /config:
+    exists: true
+    owner: nobody
+    group: nogroup
