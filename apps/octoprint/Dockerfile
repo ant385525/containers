@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM docker.io/library/python:3.13.11-alpine3.23
+FROM docker.io/library/python:3.14.2-alpine3.23
 ARG TARGETARCH
 ARG VENDOR
 ARG VERSION
