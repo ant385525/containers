@@ -36,5 +36,5 @@ RUN \
 USER nobody:nogroup
 WORKDIR /config
 
-ENTRYPOINT ["/usr/bin/catatonit", "octoprint"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "octoprint"]
 CMD ["--basedir", "/config", "serve"]
