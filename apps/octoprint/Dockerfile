@@ -35,6 +35,8 @@ RUN \
 
 USER nobody:nogroup
 WORKDIR /config
+# Plugins use 'pip install --user'
+ENV PYTHONUSERBASE=/config/plugins
 
 ENTRYPOINT ["/usr/bin/catatonit", "--", "octoprint"]
 CMD ["--basedir", "/config", "serve"]
