@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/alpine:3.23.2 AS fileflows-download
+FROM docker.io/library/alpine:3.23.3 AS fileflows-download
 ARG VERSION
 ARG PLAIN_VERSION="${VERSION#v}"
 
